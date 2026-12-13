@@ -25,10 +25,12 @@ body{overflow-x:hidden;min-height:100vh}
 /* ---- Hiệu ứng xuất hiện (tránh nháy trước khi chạy animation) ---- */
 .is-animation:not(.animation){opacity:0}
 .is-animation.animation{opacity:1}
-@media (prefers-reduced-motion:reduce){
-  .is-animation:not(.animation){opacity:1}
-  *{animation:none!important}
-}
+/* Hai cánh cửa mở đầu (#w-x6qwd2ew trái, #w-hgdsmohq phải + con dấu sáp):
+   giữ ở trạng thái đóng kín ngay từ đầu để không nháy ảnh nền trước khi mở */
+#w-x6qwd2ew.is-animation:not(.animation),
+#w-hgdsmohq.is-animation:not(.animation){opacity:1}
+#w-x6qwd2ew.is-animation:not(.animation) .rectangle-css{-webkit-transform:translate3d(100%,0,0);transform:translate3d(100%,0,0)}
+#w-hgdsmohq.is-animation:not(.animation) > .group-container{-webkit-transform:translate3d(-100%,0,0);transform:translate3d(-100%,0,0)}
 
 /* ---- Lịch ---- */
 .calendar{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;pointer-events:none}

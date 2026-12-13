@@ -152,16 +152,41 @@
     tick(); setInterval(tick, 1000);
   }
 
-  /* ---------- hiệu ứng khi cuộn tới ---------- */
+  /* ---------- hiệu ứng khi cuộn tới (kể cả 2 cánh cửa nằm ngoài khung 420px) ---------- */
+  function preloadImages(urls, done) {
+    var list = (urls || []).filter(Boolean), left = list.length, finished = false;
+    function finish() { if (!finished) { finished = true; done(); } }
+    if (!left) return finish();
+    setTimeout(finish, 300);
+    list.forEach(function (u) {
+      var img = new Image();
+      img.onload = img.onerror = function () { if (--left <= 0) finish(); };
+      img.src = u;
+    });
+  }
+
   function startAnimations() {
-    var items = $$('.is-animation');
-    if (!('IntersectionObserver' in window)) { items.forEach(function (n) { n.classList.add('animation'); }); return; }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('animation'); io.unobserve(e.target); }
+    var pending = $$('.is-animation');
+    function check() {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var limit = vh * 1.1;
+      pending = pending.filter(function (n) {
+        var r = n.getBoundingClientRect();
+        if (!r.width && !r.height) return true;
+        if (r.bottom > 0 && r.top <= limit) {
+          n.classList.add('animation');
+          return false;
+        }
+        return true;
       });
-    }, { threshold: 0.15 });
-    items.forEach(function (n) { io.observe(n); });
+      if (!pending.length) {
+        window.removeEventListener('scroll', check);
+        window.removeEventListener('resize', check);
+      }
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    requestAnimationFrame(check);
   }
 
   /* ---------- nhạc nền ---------- */
@@ -228,7 +253,7 @@
       setupMusic();
       setupForm();
       document.documentElement.classList.add('ready');
-      startAnimations();
+      preloadImages([C.hero && C.hero.decor, C.hero && C.hero.background], startAnimations);
     })
     .catch(function (err) {
       console.error('Không đọc được data/content.json', err);
