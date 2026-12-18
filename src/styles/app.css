@@ -112,3 +112,11 @@ b { font-weight: bold; }
 }
 .thanks-ring { display: block; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .ring-canvas.ring-pinned { inset: auto; }
+
+/* Bướm bay (Butterflies): lớp fixed nằm giữa trang (z 1) và nhẫn (z 5); vị trí/hướng do JS đặt mỗi khung */
+.butterflies { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.bf-pos { position: absolute; left: 0; top: 0; will-change: transform; }
+.bf-body { width: 100%; height: 100%; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .3)); }
+.bf-wing { transform-box: view-box; transform-origin: 0 0; animation: bf-flap var(--flap) ease-in-out infinite alternate; }
+@keyframes bf-flap { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
+@media (prefers-reduced-motion: reduce) { .butterflies { display: none; } }

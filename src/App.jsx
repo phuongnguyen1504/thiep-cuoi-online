@@ -14,6 +14,7 @@ import Thanks from './sections/Thanks'
 import Footer from './sections/Footer'
 import MusicButton from './components/MusicButton'
 import ThanksModal from './components/ThanksModal'
+import Butterflies from './components/Butterflies'
 
 // three.js chỉ tải khi khách bắt đầu cuộn, để màn đầu vào nhanh
 import RingPhoto from './ring/RingPhoto'
@@ -56,6 +57,7 @@ export default function App() {
           <Footer footer={c.footer} />
         </main>
       </div>
+      <Butterflies count={5} />
       <RingPhoto />
       {ringWanted && !ringFailed && (
         <Suspense fallback={null}>
