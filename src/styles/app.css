@@ -1,0 +1,114 @@
+/* ===== Biến chung ===== */
+:root {
+  --wine: #840b1e;
+  --cream: #f8f6f2;
+  --design-w: 420px;
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 12px; line-height: 1.5; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Roboto', sans-serif; color: #000; background: #2b0309; overflow-x: hidden; min-height: 100vh; }
+button, input, select { font: inherit; color: inherit; background: none; border: 0; outline: 0; }
+a { color: inherit; text-decoration: none; }
+b { font-weight: bold; }
+
+/* ===== Khung thiệp =====
+   Thiết kế gốc rộng 420px; App đặt --zoom = bề rộng cột / 420 để vừa mọi màn hình.
+   PC/tablet: thiệp nằm ở cột giữa, hai bên là ảnh bìa làm mờ. */
+.backdrop { display: none; }
+.stage { position: relative; z-index: 1; width: var(--col); margin: 0 auto; overflow: hidden; }
+.page {
+  position: relative; width: var(--design-w); overflow: hidden;
+  transform: scale(var(--zoom)); transform-origin: 0 0; background: var(--wine);
+}
+.section { position: relative; width: var(--design-w); margin-bottom: -1px; }
+
+/* ===== Phần tử cơ bản ===== */
+.abs { position: absolute; }
+.txt { white-space: pre-wrap; word-break: break-word; }
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.f-script { font-family: 'hoa tay 1', sans-serif; }
+.f-lora { font-family: 'Lora', serif; }
+.f-pinyon { font-family: 'Pinyon Script', cursive; }
+.f-mtd { font-family: 'MTD', sans-serif; }
+.f-tinos { font-family: 'Tinos', serif; }
+.txt, .btn, .cal-grid, .field input, .field select { color: #fff; }
+
+.card { border-radius: 20px; background: rgba(255, 255, 255, .1); }
+.card-outline { border: 1px solid #fff; border-radius: 12px; background: none; }
+.rule { border-top: 1px solid #fff; }
+
+/* ===== Nút ===== */
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 50px; cursor: pointer; text-transform: uppercase; font-family: 'Lora', serif; transition: transform .2s ease-out; }
+.btn:active { transform: translateY(5px); }
+.btn:disabled { opacity: .6; pointer-events: none; }
+.btn-outline { border: 1px solid #fff; font-size: 12px; }
+.btn-solid { background: #fff; color: #000; font-size: 14px; }
+
+/* ===== Hero ===== */
+.door { background: var(--wine); box-shadow: 0 4px 4px rgba(0, 0, 0, .25); }
+
+/* ===== Đếm ngược ===== */
+.countdown { display: flex; gap: 5px; font: 20px/1.5 'Lora', serif; color: #fff; pointer-events: none; }
+.countdown-item { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.countdown-label { font-size: .8em; }
+
+/* ===== Lịch ===== */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 50px); font: 14px/21px 'Lora', serif; }
+.cal-cell { position: relative; isolation: isolate; height: 21px; text-align: center; }
+.cal-cell.is-wedding { color: var(--wine); font-weight: 700; } /* chữ tối trên trái tim sáng; nhẫn 3D ôm quanh */
+.cal-heart { z-index: -1; }
+
+/* ===== Nhẫn 3D (WebGL) ===== */
+.ring-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; opacity: 0; }
+/* Ảnh nhẫn thật lúc mới cuộn (RingPhoto) */
+.ring-photo { position: fixed; left: 0; top: 0; z-index: 5; max-width: none; height: auto; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+/* Khi nhẫn nằm trên ngày cưới: canvas nhỏ gắn vào trang (toạ độ do RingOverlay đặt) để cuộn mượt cùng lịch */
+.ring-canvas.ring-docked { position: absolute; inset: auto; }
+
+/* ===== Form RSVP ===== */
+.field { border: 1px solid #fff; border-radius: 50px; overflow: hidden; font: 12px 'Lora', serif; }
+.field input, .field select { width: 100%; height: 100%; padding-left: 10px; font: inherit; }
+.field input::placeholder { color: #fff; opacity: 1; }
+.field select { appearance: none; cursor: pointer; }
+.field select option { color: #000; }
+.field .chevron { position: absolute; top: 0; right: 14px; height: 100%; display: flex; align-items: center; pointer-events: none; }
+.field .chevron::after { content: ''; width: 7px; height: 7px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-2px) rotate(45deg); }
+
+/* ===== Nút nhạc ===== */
+.music-btn {
+  position: fixed; z-index: 50; bottom: 20px; right: calc((100vw - var(--col)) / 2 + 14px);
+  width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 2px solid var(--wine); color: var(--wine);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35); animation: musicPulse 2s infinite;
+}
+.music-btn svg { width: 26px; height: 26px; fill: currentColor; }
+.music-btn.is-playing { animation: spin 6s linear infinite; }
+
+/* ===== Popup cảm ơn ===== */
+.modal { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-box {
+  position: relative; width: 360px; max-width: 100%; height: 472px; max-height: 90vh; border-radius: 8px; overflow: hidden;
+  background: var(--wine) center / cover no-repeat; animation: zoomIn .5s;
+}
+.modal-close { position: absolute; top: 4px; right: 6px; z-index: 2; width: 30px; height: 30px; font-size: 26px; line-height: 28px; color: var(--wine); cursor: pointer; }
+.modal-text { position: absolute; left: 0; right: 0; bottom: 60px; padding: 18px 12px; text-align: center; color: #fff; background: rgba(132, 11, 30, .5); }
+.modal-title { font: 32px/1.4 'Pinyon Script', cursive; }
+.modal-msg { font: 14px/1.5 'Lora', serif; }
+
+/* ===== Responsive: tablet / PC ===== */
+@media (min-width: 481px) {
+  body { background: #1d0307; }
+  .backdrop {
+    display: block; position: fixed; inset: -20px; z-index: 0;
+    background: #2b0309 var(--backdrop) center / cover no-repeat; filter: blur(18px) brightness(.45);
+  }
+  .page { box-shadow: 0 0 60px rgba(0, 0, 0, .7); }
+  .music-btn { bottom: 28px; }
+}
+@media (min-width: 1024px) {
+  .music-btn { width: 54px; height: 54px; }
+}
+.thanks-ring { display: block; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.ring-canvas.ring-pinned { inset: auto; }

@@ -1,0 +1,41 @@
+/* Hiệu ứng xuất hiện: <Abs anim="zoomIn"> ẩn cho tới khi cuộn tới, rồi chạy keyframes tương ứng. */
+.reveal { opacity: 0; }
+.reveal.in { opacity: 1; animation-duration: var(--dur, 3s); animation-fill-mode: both; }
+
+.anim-fadeIn { animation-name: fadeIn; }
+.anim-fadeInUp { animation-name: fadeInUp; }
+.anim-fadeInDown { animation-name: fadeInDown; }
+.anim-fadeInLeft { animation-name: fadeInLeft; }
+.anim-fadeInRight { animation-name: fadeInRight; }
+.anim-zoomIn { animation-name: zoomIn; }
+.anim-flipInY { animation-name: flipInY; }
+.anim-pulse { animation-name: pulse; }
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fadeInUp { from { opacity: 0; transform: translate3d(0, 100%, 0) } to { opacity: 1; transform: none } }
+@keyframes fadeInDown { from { opacity: 0; transform: translate3d(0, -100%, 0) } to { opacity: 1; transform: none } }
+@keyframes fadeInLeft { from { opacity: 0; transform: translate3d(-100%, 0, 0) } to { opacity: 1; transform: none } }
+@keyframes fadeInRight { from { opacity: 0; transform: translate3d(100%, 0, 0) } to { opacity: 1; transform: none } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(.3) } 50% { opacity: 1 } }
+@keyframes pulse { 50% { transform: scale(1.1) } }
+@keyframes flipInY {
+  from { transform: perspective(400px) rotate3d(0, 1, 0, 90deg); opacity: 0; animation-timing-function: ease-in }
+  40% { transform: perspective(400px) rotate3d(0, 1, 0, -20deg); animation-timing-function: ease-in }
+  60% { transform: perspective(400px) rotate3d(0, 1, 0, 10deg); opacity: 1 }
+  80% { transform: perspective(400px) rotate3d(0, 1, 0, -5deg) }
+  to { transform: perspective(400px) }
+}
+
+/* Hai cánh cửa mở đầu: ở vị trí "đóng" (nằm trong khung) cho tới khi có class .open */
+@keyframes doorLeft { from { transform: translateX(100%) } to { transform: none } }
+@keyframes doorRight { from { transform: translateX(-100%) } to { transform: none } }
+.door-left { transform: translateX(100%); }
+.door-left.open { animation: doorLeft 4s both; }
+.door-right-wrap { transform: translateX(-100%); }
+.door-right-wrap.open { animation: doorRight 5s both; }
+
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes musicPulse { 50% { transform: scale(1.1) } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal.in, .door-left.open, .door-right-wrap.open { animation-duration: .01s; }
+}
